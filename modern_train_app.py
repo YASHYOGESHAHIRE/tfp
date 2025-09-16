@@ -1030,20 +1030,8 @@ class ModernTrainVisualizationApp:
         # Auto-execute the three-step pipeline
         self.auto_execute_pipeline(train_data)
         
-        # View toggle
-        col1, col2, col3 = st.columns([1, 2, 1])
-        with col2:
-            view_mode = st.radio(
-                "Choose View Mode:",
-                ["🗺️ Interactive Map", "📊 Data Table"],
-                horizontal=True,
-                key="view_mode"
-            )
-        
-        if view_mode == "🗺️ Interactive Map":
-            self.show_map_view(train_data, stations_data)
-        else:
-            self.show_table_view(train_data, stations_data)
+        # Show only the interactive map view
+        self.show_map_view(train_data, stations_data)
     
     def show_map_view(self, train_data, stations_data):
         """Display the interactive map view"""
